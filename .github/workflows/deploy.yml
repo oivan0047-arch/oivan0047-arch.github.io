@@ -26,7 +26,7 @@ jobs:
           node-version: 20
 
       - name: Unzip
-        run: unzip -q btc-alt-scanner-v3.zip
+        run: unzip -q btc-alt-scanner-v4.zip
 
       - name: Build
         working-directory: btc-alt-scanner
