@@ -16,7 +16,7 @@ jobs:
           node-version: 22
 
       - name: Extract
-        run: unzip -q btc-alt-scanner-v7.4.1.zip -d extracted
+        run: unzip -q btc-alt-scanner-v7.4.2.zip -d extracted
 
       - name: Install
         working-directory: extracted/btc-alt-scanner
