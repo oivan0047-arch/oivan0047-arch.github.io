@@ -1,0 +1,31 @@
+name: Validate v7.4.2 (no deploy)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extract
+        run: unzip -q btc-alt-scanner-v7.4.2.zip -d extracted
+
+      - name: Install
+        working-directory: extracted/btc-alt-scanner
+        run: npm install
+
+      - name: Build and typecheck
+        working-directory: extracted/btc-alt-scanner
+        run: npm run build
+
+      - name: SMC tests
+        working-directory: extracted/btc-alt-scanner
+        run: npm run test:smc
