@@ -1,0 +1,31 @@
+name: Validate v7.3 (no deploy)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extract v7.3
+        run: unzip -q btc-alt-scanner-v7.3.zip -d extracted
+
+      - name: Build v7.3
+        run: |
+          APP_DIR="$(find extracted -name package.json -print -quit)"
+          if [ -z "$APP_DIR" ]; then
+            echo "package.json not found"
+            exit 1
+          fi
+          cd "$(dirname "$APP_DIR")"
+          npm install
+          npx vite build
