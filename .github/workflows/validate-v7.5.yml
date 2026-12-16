@@ -1,11 +1,11 @@
-name: Validate v7.5 (no deploy)
+name: Validate v7.6.1 (no deploy)
 
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/validate-v7.5.yml'
-      - 'btc-alt-scanner-v7.5-stage2.1.zip'
+      - 'btc-alt-scanner-v7.6.1.zip'
   workflow_dispatch:
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
           node-version: 22
 
       - name: Unzip
-        run: unzip -q btc-alt-scanner-v7.5-stage2.1.zip
+        run: unzip -q btc-alt-scanner-v7.6.1.zip
 
       - name: Install
         working-directory: btc-alt-scanner
