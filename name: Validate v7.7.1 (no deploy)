@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: unzip -q btc-alt-scanner-v7.6.2.1.zip
+      - run: unzip -q btc-alt-scanner-v7.7.1.zip
       - run: npm install
         working-directory: btc-alt-scanner
       - run: npm run build
