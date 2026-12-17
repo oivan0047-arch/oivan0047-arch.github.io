@@ -1,0 +1,33 @@
+name: Validate v7.7.1 (no deploy)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'btc-alt-scanner-v7.7.1.zip'
+      - '.github/workflows/validate-v7.7.1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: unzip -q btc-alt-scanner-v7.7.1.zip
+
+      - run: npm install
+        working-directory: btc-alt-scanner
+
+      - run: npm run build
+        working-directory: btc-alt-scanner
+
+      - run: npm run test:smc
+        working-directory: btc-alt-scanner
